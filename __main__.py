@@ -63,8 +63,8 @@ def _cmd_stats(args: argparse.Namespace) -> None:
             "today_cost": t["total_cost_usd"] or 0.0,
         }))
         return
-    print(f"\nAI Cost Auditor — last {args.days} days")
-    print(f"{'─' * 40}")
+    print(f"\nAI Cost Auditor - last {args.days} days")
+    print("-" * 40)
     print(f"  Calls:        {p['total_calls'] or 0:>10,}")
     print(f"  Input tokens: {p['total_input_tokens'] or 0:>10,}")
     print(f"  Output tokens:{p['total_output_tokens'] or 0:>10,}")
