@@ -44,8 +44,19 @@ ai-cost-auditor = "ai_cost_auditor.__main__:main"
 Homepage = "https://github.com/jitentiwari82/ai-cost-auditor"
 Issues   = "https://github.com/jitentiwari82/ai-cost-auditor/issues"
 
+[tool.hatch.build.targets.sdist]
+include = [
+    "ai_cost_auditor/",
+    "pyproject.toml",
+    "README.md",
+    "LICENSE",
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["ai_cost_auditor"]
+exclude = [
+    "ai_cost_auditor/vscode-extension",
+]
 
 [tool.ruff]
 line-length = 100
