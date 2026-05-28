@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Node / VS Code extension
+node_modules/
+*.vsix
+out/
+
+# Data / local state
+*.db
+*.sqlite
+.ai_cost_auditor/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

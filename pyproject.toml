@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-cost-auditor"
+version = "0.1.0"
+description = "Track AI API costs, token usage, and prompt quality across all providers"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["AI", "cost", "tokens", "anthropic", "openai", "llm", "prompt"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# No mandatory dependencies — sqlite3 is in stdlib.
+# Provider SDKs are optional (only needed if you use those integrations).
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.34.0"]
+openai = ["openai>=1.40.0"]
+all = ["anthropic>=0.34.0", "openai>=1.40.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "anthropic>=0.34.0",
+    "openai>=1.40.0",
+]
+
+[project.scripts]
+ai-cost-auditor = "ai_cost_auditor.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/jitentiwari82/ai-cost-auditor"
+Issues   = "https://github.com/jitentiwari82/ai-cost-auditor/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ai_cost_auditor"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
